@@ -15,8 +15,9 @@
       <nav>
         <a href="#pobierz">Pobierz</a>
         <a href="#o-projekcie">O projekcie</a>
+        <a href="#komendy">Komendy</a>
         <a href="#wymagania">Wymagania</a>
-        <a href="#zmiany">Zmiany</a>
+        <a href="#zmiany" id="nav-changelog">Zmiany</a>
       </nav>
     </div>
   </header>
@@ -25,7 +26,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="wrap">
-        <p class="pill">Wersja <span data-bind="app.version"></span> · <span id="release-date"></span></p>
+        <p class="pill">Wersja <span data-bind="app.version"></span><span id="release-date"></span></p>
         <h1 data-bind="app.name"></h1>
         <p class="lead" data-bind="app.tagline"></p>
         <div class="hero-cta">
@@ -61,7 +62,7 @@
             <div class="cards" data-cards="linux"></div>
           </div>
         </div>
-        <p class="hint">Nie wiesz, którą wersję Windows wybrać? Otwórz <em>Ustawienia → System → Informacje</em> i sprawdź „Typ systemu”. „Procesor oparty na architekturze ARM” oznacza ARM64, w każdym innym przypadku wybierz x64.</p>
+        <p class="hint" id="downloads-note"></p>
       </div>
     </section>
 
@@ -72,16 +73,25 @@
         <p class="about" data-bind="app.description"></p>
         <div class="features" id="features"></div>
         <dl class="facts">
-          <div><dt>Autor</dt><dd data-bind="app.author"></dd></div>
-          <div><dt>Licencja</dt><dd data-bind="app.license"></dd></div>
-          <div><dt>Aktualna wersja</dt><dd data-bind="app.version"></dd></div>
+          <div class="fact"><dt>Autor</dt><dd data-bind="app.author"></dd></div>
+          <div class="fact"><dt>Licencja</dt><dd data-bind="app.license"></dd></div>
+          <div class="fact"><dt>Aktualna wersja</dt><dd data-bind="app.version"></dd></div>
           <div id="fact-repo"><dt>Kod źródłowy</dt><dd><a id="repo-link" target="_blank" rel="noopener">Repozytorium</a></dd></div>
         </dl>
       </div>
     </section>
 
+    <!-- KOMENDY -->
+    <section id="komendy" class="section">
+      <div class="wrap">
+        <h2>Przykładowe komendy</h2>
+        <p class="section-lead" id="commands-intro"></p>
+        <div class="cmd-groups" id="commands"></div>
+      </div>
+    </section>
+
     <!-- WYMAGANIA -->
-    <section id="wymagania" class="section">
+    <section id="wymagania" class="section alt">
       <div class="wrap">
         <h2>Wymagania systemowe</h2>
         <ul class="reqs" id="requirements"></ul>
@@ -89,7 +99,7 @@
     </section>
 
     <!-- ZMIANY -->
-    <section id="zmiany" class="section alt">
+    <section id="zmiany" class="section">
       <div class="wrap">
         <h2>Lista zmian</h2>
         <div id="changelog"></div>

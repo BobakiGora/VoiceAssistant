@@ -26,7 +26,14 @@
   // ---- Proste wiązania tekstu ----
   document.querySelectorAll("[data-bind]").forEach((el) => (el.textContent = get(el.dataset.bind) ?? ""));
   document.title = `${cfg.app.name} — pobierz`;
-  document.getElementById("release-date").textContent = fmtDate(cfg.app.releaseDate);
+  if (cfg.app.releaseDate) document.getElementById("release-date").textContent = " · " + fmtDate(cfg.app.releaseDate);
+  // Ukryj puste pola w sekcji „O projekcie”
+  document.querySelectorAll(".fact").forEach((el) => {
+    if (!el.querySelector("dd").textContent.trim()) el.remove();
+  });
+  const note = document.getElementById("downloads-note");
+  if (cfg.downloadsNote) note.textContent = cfg.downloadsNote;
+  else note.remove();
   document.getElementById("year").textContent = new Date().getFullYear();
   document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon] || ""));
 
@@ -48,17 +55,20 @@
       }
       box.innerHTML = items
         .map((d) => {
-          const rec = d.id === recommendedId;
+          const rec = d.id === recommendedId && !!d.file;
+          const action = d.file
+            ? `<a class="dl" href="${esc(d.file)}" download>${ICONS.download}Pobierz <span class="ext">.${esc(fileName(d.file).split(".").pop())}</span></a>`
+            : '<span class="soon-tag">Wkrótce</span>';
           const meta = [d.size && `Rozmiar: ${esc(d.size)}`, d.sha256 && `SHA-256: ${esc(d.sha256)}`]
             .filter(Boolean)
             .join("<br>");
           return `
-          <article class="card${rec ? " recommended" : ""}" id="dl-${esc(d.id)}">
+          <article class="card${rec ? " recommended" : ""}${d.file ? "" : " soon"}" id="dl-${esc(d.id)}">
             ${rec ? '<span class="badge">Zalecane dla Ciebie</span>' : ""}
             <h4>${esc(d.title)}</h4>
             <p>${esc(d.subtitle)}</p>
             ${meta ? `<div class="meta">${meta}</div>` : ""}
-            <a class="dl" href="${esc(d.file)}" download>${ICONS.download}Pobierz <span class="ext">.${esc(fileName(d.file).split(".").pop())}</span></a>
+            ${action}
           </article>`;
         })
         .join("");
@@ -97,6 +107,13 @@
     const d = cfg.downloads.find((x) => x.id === id);
     if (!d) return;
     const btn = document.getElementById("primary-download");
+    if (!d.file) {
+      // Wersja jeszcze niedostępna — przycisk prowadzi do listy wersji
+      document.getElementById("primary-icon").innerHTML = ICONS[d.os] || ICONS.download;
+      document.getElementById("primary-label").textContent = `${d.title}: ${d.subtitle}`;
+      document.getElementById("primary-sub").textContent = "Zobacz wersje dla innych systemów";
+      return;
+    }
     btn.href = d.file;
     btn.setAttribute("download", "");
     document.getElementById("primary-icon").innerHTML = ICONS[d.os] || ICONS.download;
@@ -117,13 +134,33 @@
     .map((f) => `<div class="feature"><div class="f-icon">${esc(f.icon)}</div><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p></div>`)
     .join("");
 
+  // ---- Przykładowe komendy ----
+  const cmds = cfg.commands || [];
+  if (!cmds.length) {
+    document.getElementById("komendy").remove();
+    document.querySelector('nav a[href="#komendy"]').remove();
+  } else {
+    document.getElementById("commands-intro").textContent = cfg.commandsIntro || "";
+    const wake = cfg.wakeWord ? `<span class="wake">${esc(cfg.wakeWord)},</span> ` : "";
+    document.getElementById("commands").innerHTML = cmds
+      .map(
+        (g) => `<div class="cmd-group"><h4>${esc(g.group)}</h4>
+          <ul>${(g.items || []).map((c) => `<li>„${wake}${esc(c)}”</li>`).join("")}</ul>
+          ${g.note ? `<p class="note">${esc(g.note)}</p>` : ""}</div>`
+      )
+      .join("");
+  }
+
   // ---- Wymagania ----
   document.getElementById("requirements").innerHTML = (cfg.requirements || [])
     .map((r) => `<li><strong>${esc(r.os)}</strong><span>${esc(r.text)}</span></li>`)
     .join("");
 
   // ---- Lista zmian ----
-  document.getElementById("changelog").innerHTML = (cfg.changelog || [])
+  if (!(cfg.changelog || []).length) {
+    document.getElementById("zmiany").remove();
+    document.getElementById("nav-changelog").remove();
+  } else document.getElementById("changelog").innerHTML = (cfg.changelog || [])
     .map(
       (r) => `<div class="release"><h4>v${esc(r.version)} <time>${esc(fmtDate(r.date))}</time></h4>
         <ul>${(r.changes || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>`

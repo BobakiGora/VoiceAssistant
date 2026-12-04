@@ -166,3 +166,22 @@ nav a:hover { color: var(--text); text-decoration: none; }
 /* Footer */
 .footer { padding: 32px 0; color: var(--muted); font-size: 0.9rem; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+/* Commands */
+.cmd-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.cmd-group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.cmd-group h4 { margin: 0 0 12px; }
+.cmd-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cmd-group li { font-size: 0.92rem; color: var(--muted); }
+.cmd-group li .wake { color: var(--accent); }
+.cmd-group .note { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
+
+/* Coming soon */
+.card.soon { opacity: 0.75; border-style: dashed; }
+.card .soon-tag {
+  margin-top: 10px; align-self: flex-start;
+  padding: 9px 16px; border-radius: 10px;
+  border: 1px dashed var(--border); color: var(--muted); font-size: 0.92rem; font-weight: 600;
+}
+.reqs strong { min-width: 140px; }
+@media (max-width: 560px) { .reqs li { flex-direction: column; gap: 2px; } }
