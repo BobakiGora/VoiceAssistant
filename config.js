@@ -26,7 +26,7 @@ window.SITE_CONFIG = {
       "rozpoznawanie przez Google. Program ma interfejs po polsku i angielsku.",
     version: "4.3",
     releaseDate: "",      // np. "2026-12-04" — puste = nie pokazuj daty
-    license: "",          // np. "MIT" — puste = nie pokazuj
+    license: "Freeware",  // pełna treść: docs/LICENCJA.txt
     author: "BobakiGora",
     repoUrl: "",          // np. "https://github.com/BobakiGora/asystent-pobieranie"
     contactEmail: "",     // np. "kontakt@example.com"
@@ -137,6 +137,11 @@ window.SITE_CONFIG = {
       title: "COMMANDS.md",
       text: "Pełna lista komend z opisami, zasady dyktowania, własne aplikacje i skróty oraz angielskie odpowiedniki.",
       file: "docs/COMMANDS.md",
+    },
+    {
+      title: "LICENCJA.txt",
+      text: "Licencja freeware (PL / EN): program jest darmowy, także do użytku komercyjnego; bez dostępu do kodu źródłowego.",
+      file: "docs/LICENCJA.txt",
     },
   ],
   // Link pod przykładowymi komendami (puste = brak)

@@ -11,7 +11,7 @@ strona/
 ├── assets/
 │   ├── style.css
 │   └── app.js
-├── docs/             ← README.md i COMMANDS.md programu (do pobrania ze strony)
+├── docs/             ← README.md, COMMANDS.md i LICENCJA.txt programu (do pobrania ze strony)
 └── downloads/        ← tu wrzuć pliki instalacyjne
 ```
 

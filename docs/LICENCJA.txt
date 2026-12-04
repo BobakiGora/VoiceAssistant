@@ -1,0 +1,163 @@
+ASYSTENT GŁOSOWY — LICENCJA FREEWARE
+Copyright (c) 2026 BobakiGora. Wszelkie prawa zastrzeżone.
+
+(English version below.)
+
+1. POSTANOWIENIA OGÓLNE
+   Niniejsza licencja określa zasady korzystania z programu „Asystent głosowy”
+   wraz z dokumentacją i plikami towarzyszącymi (dalej: „Program”). Pobierając,
+   instalując lub uruchamiając Program, akceptujesz warunki tej licencji. Jeśli
+   ich nie akceptujesz, nie korzystaj z Programu i usuń go.
+
+2. UDZIELENIE LICENCJI
+   Autor udziela Ci bezpłatnej, niewyłącznej, nieprzenoszalnej licencji na
+   korzystanie z Programu na dowolnej liczbie własnych urządzeń, w celach
+   prywatnych i zawodowych (także komercyjnych).
+
+3. ROZPOWSZECHNIANIE
+   Możesz przekazywać innym kopie Programu wyłącznie bezpłatnie, w niezmienionej
+   postaci i razem z tym plikiem licencji. Zalecanym źródłem pobierania jest
+   oficjalna strona Programu.
+
+4. OGRANICZENIA
+   Nie wolno Ci:
+   a) sprzedawać Programu, wynajmować go, udostępniać za opłatą ani dołączać go
+      do produktów lub usług płatnych;
+   b) modyfikować Programu ani rozpowszechniać jego zmienionych wersji;
+   c) dekompilować, deasemblować ani w inny sposób odtwarzać kodu źródłowego
+      Programu, z wyjątkiem przypadków, w których zezwalają na to bezwzględnie
+      obowiązujące przepisy prawa lub licencje komponentów opisanych w pkt 6;
+   d) usuwać ani zmieniać informacji o prawach autorskich i licencji;
+   e) podawać się za autora Programu.
+
+5. PRAWA AUTORSKIE
+   Program jest chroniony prawem autorskim. Autorskie prawa majątkowe do
+   Programu, z wyjątkiem komponentów opisanych w pkt 6, przysługują Autorowi.
+   Licencja nie przenosi na Ciebie żadnych praw do Programu poza wyraźnie
+   w niej wskazanymi. Kod źródłowy Programu nie jest udostępniany.
+
+6. KOMPONENTY INNYCH AUTORÓW
+   Program zawiera biblioteki i modele innych autorów (m.in. faster-whisper,
+   modele Whisper, edge-tts, SpeechRecognition, PyAV/FFmpeg), które podlegają
+   własnym licencjom, w tym licencjom typu open source (np. MIT, BSD, Apache 2.0,
+   MPL 2.0, LGPL 3.0). Ich wykaz i treść licencji znajdują się w pliku
+   THIRD_PARTY_LICENSES dołączonym do Programu. Niniejsza licencja nie ogranicza
+   praw, jakie przysługują Ci na podstawie licencji tych komponentów — w razie
+   sprzeczności pierwszeństwo mają warunki licencji danego komponentu.
+
+7. USŁUGI ZEWNĘTRZNE
+   Niektóre funkcje Programu (tryb online, dyktowanie, wyszukiwanie, głosy Edge)
+   korzystają z usług internetowych innych firm (np. Google, Microsoft). Podczas
+   korzystania z nich nagrania głosu lub tekst są przesyłane do tych usług
+   i podlegają ich warunkom oraz politykom prywatności. Autor nie odpowiada za
+   działanie i dostępność tych usług. W trybie offline rozpoznawanie mowy
+   odbywa się wyłącznie na Twoim komputerze.
+
+8. BRAK GWARANCJI
+   Program jest udostępniany bezpłatnie, w stanie „takim, jaki jest” (as is),
+   bez jakichkolwiek gwarancji, wyraźnych ani dorozumianych, w tym gwarancji
+   przydatności do określonego celu i bezbłędnego działania.
+
+9. OGRANICZENIE ODPOWIEDZIALNOŚCI
+   W najszerszym zakresie dopuszczalnym przez prawo Autor nie ponosi
+   odpowiedzialności za jakiekolwiek szkody wynikłe z korzystania z Programu
+   lub niemożności korzystania z niego, w tym utratę danych, przerwy w pracy
+   czy szkody wynikłe z działań wykonanych przez Program na polecenie
+   użytkownika (np. zamknięcie okien lub przeglądarki). Ograniczenie nie dotyczy
+   szkód wyrządzonych umyślnie.
+
+10. WYGAŚNIĘCIE LICENCJI
+    Licencja wygasa automatycznie w razie naruszenia jej warunków. Po jej
+    wygaśnięciu musisz przestać korzystać z Programu i usunąć wszystkie jego kopie.
+
+11. ZMIANY
+    Autor może udostępniać kolejne wersje Programu na innych warunkach licencji.
+    Wersja, którą już pobrałeś, podlega licencji dołączonej do tej wersji.
+
+12. PRAWO WŁAŚCIWE
+    Licencja podlega prawu polskiemu. W sprawach nieuregulowanych stosuje się
+    w szczególności ustawę z dnia 4 lutego 1994 r. o prawie autorskim i prawach
+    pokrewnych oraz Kodeks cywilny.
+
+
+===============================================================================
+
+VOICE ASSISTANT ("ASYSTENT GŁOSOWY") — FREEWARE LICENSE
+Copyright (c) 2026 BobakiGora. All rights reserved.
+
+This is a translation. In case of any discrepancy, the Polish version prevails.
+
+1. GENERAL
+   This license governs the use of the "Asystent głosowy" software together with
+   its documentation and accompanying files (the "Software"). By downloading,
+   installing or running the Software you accept this license. If you do not
+   accept it, do not use the Software and delete it.
+
+2. LICENSE GRANT
+   The Author grants you a free, non-exclusive, non-transferable license to use
+   the Software on any number of your own devices, for personal and professional
+   (including commercial) purposes.
+
+3. REDISTRIBUTION
+   You may give copies of the Software to others only free of charge, unmodified
+   and together with this license file. The recommended download source is the
+   official website of the Software.
+
+4. RESTRICTIONS
+   You may not:
+   a) sell, rent or lease the Software, provide it for a fee, or bundle it with
+      paid products or services;
+   b) modify the Software or distribute modified versions of it;
+   c) decompile, disassemble or otherwise reverse engineer the Software, except
+      to the extent permitted by mandatory law or by the licenses of the
+      components described in section 6;
+   d) remove or alter copyright and license notices;
+   e) claim to be the author of the Software.
+
+5. COPYRIGHT
+   The Software is protected by copyright. The Author owns the economic
+   copyrights to the Software, except for the components described in
+   section 6. This license grants you no rights other than those expressly
+   stated. The source code of the Software is not made available.
+
+6. THIRD-PARTY COMPONENTS
+   The Software includes libraries and models by other authors (including
+   faster-whisper, Whisper models, edge-tts, SpeechRecognition, PyAV/FFmpeg)
+   which are subject to their own licenses, including open source licenses
+   (e.g. MIT, BSD, Apache 2.0, MPL 2.0, LGPL 3.0). They are listed, together
+   with their license texts, in the THIRD_PARTY_LICENSES file included with the
+   Software. This license does not limit any rights you have under the licenses
+   of those components; in case of conflict, the component's license prevails.
+
+7. EXTERNAL SERVICES
+   Some features (online mode, dictation, web search, Edge voices) use internet
+   services of third parties (e.g. Google, Microsoft). When you use them, voice
+   recordings or text are sent to those services and are subject to their terms
+   and privacy policies. The Author is not responsible for the operation or
+   availability of those services. In offline mode speech recognition runs
+   entirely on your computer.
+
+8. NO WARRANTY
+   The Software is provided free of charge, "as is", without warranty of any
+   kind, express or implied, including fitness for a particular purpose and
+   error-free operation.
+
+9. LIMITATION OF LIABILITY
+   To the maximum extent permitted by law, the Author shall not be liable for
+   any damages arising from the use of or inability to use the Software,
+   including data loss, interruption of work or damages resulting from actions
+   performed by the Software at the user's command (e.g. closing windows or the
+   browser). This limitation does not apply to damage caused intentionally.
+
+10. TERMINATION
+    This license terminates automatically if you breach its terms. Upon
+    termination you must stop using the Software and delete all copies.
+
+11. CHANGES
+    The Author may release future versions of the Software under different
+    license terms. A version you have already downloaded remains subject to the
+    license included with that version.
+
+12. GOVERNING LAW
+    This license is governed by Polish law, in particular the Act of 4 February
+    1994 on Copyright and Related Rights and the Polish Civil Code.
