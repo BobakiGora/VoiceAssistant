@@ -60,7 +60,7 @@
           const rec = d.id === recommendedId && !!d.file;
           const action = d.file
             ? `<a class="dl" href="${esc(d.file)}" download>${ICONS.download}Pobierz <span class="ext">.${esc(fileName(d.file).split(".").pop())}</span></a>`
-            : '<span class="soon-tag">Wkrótce</span>';
+            : `<span class="soon-tag">${esc(d.soonLabel || "Wkrótce")}</span>`;
           const meta = [d.size && `Rozmiar: ${esc(d.size)}`, d.sha256 && `SHA-256: ${esc(d.sha256)}`]
             .filter(Boolean)
             .join("<br>");
@@ -112,7 +112,7 @@
     if (!d.file) {
       // Wersja jeszcze niedostępna — przycisk prowadzi do listy wersji
       document.getElementById("primary-icon").innerHTML = ICONS[d.os] || ICONS.download;
-      document.getElementById("primary-label").textContent = `${d.title}: ${d.subtitle}`;
+      document.getElementById("primary-label").textContent = `${d.title}: ${d.soonLabel || d.subtitle}`;
       document.getElementById("primary-sub").textContent = "Zobacz wersje dla innych systemów";
       return;
     }
@@ -127,6 +127,9 @@
   renderCards(null);
   detect().then((id) => {
     if (!id) return;
+    // Gdy wykryta wersja nie jest jeszcze dostępna, poleć zamiennik (np. Portable)
+    const det = cfg.downloads.find((x) => x.id === id);
+    if (det && !det.file && det.fallback) id = det.fallback;
     renderCards(id);
     setPrimary(id);
   });
@@ -179,13 +182,24 @@
     .join("");
 
   // ---- Lista zmian ----
-  if (!(cfg.changelog || []).length) {
+  const log = cfg.changelog || [];
+  if (!log.length) {
     document.getElementById("zmiany").remove();
     document.getElementById("nav-changelog").remove();
-  } else document.getElementById("changelog").innerHTML = (cfg.changelog || [])
-    .map(
-      (r) => `<div class="release"><h4>v${esc(r.version)} <time>${esc(fmtDate(r.date))}</time></h4>
-        <ul>${(r.changes || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>`
-    )
-    .join("");
+  } else {
+    // `kod` → <code>kod</code> (po escapowaniu)
+    const rich = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
+    const group = (g) => `<div class="release"><h4>${esc(g.group)}</h4><ul>${(g.versions || [])
+      .map((x) => `<li><span class="ver">${esc(x.v)}</span><span>${rich(x.text)}</span></li>`)
+      .join("")}</ul></div>`;
+    const open = cfg.changelogOpen ?? log.length;
+    const intro = cfg.changelogIntro ? `<p class="section-lead">${esc(cfg.changelogIntro)}</p>` : "";
+    const older = log.slice(open);
+    document.getElementById("changelog").innerHTML =
+      intro +
+      log.slice(0, open).map(group).join("") +
+      (older.length
+        ? `<details class="older"><summary>Starsze wersje (${older.map((g) => esc(g.group)).join(", ")})</summary>${older.map(group).join("")}</details>`
+        : "");
+  }
 })();

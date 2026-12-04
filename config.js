@@ -34,13 +34,17 @@ window.SITE_CONFIG = {
 
   // Pliki do pobrania. "size" i "sha256" są opcjonalne.
   // Wpis bez "file" (pusty tekst) pokazuje się jako „wkrótce” — bez przycisku pobierania.
+  //   "soonLabel" — napis zamiast przycisku (domyślnie „Wkrótce”),
+  //   "fallback"  — id wersji, którą polecić zamiast niedostępnej (np. Portable zamiast instalatora).
   downloads: [
     {
       id: "win-x64",
       os: "windows",
       title: "Windows x64",
-      subtitle: "Instalator dla procesorów Intel / AMD (64-bit)",
-      file: "downloads/AsystentGlosowy-4.3-win-x64.exe",
+      subtitle: "Instalator dla procesorów Intel / AMD (64-bit). Do czasu jego wydania użyj wersji Portable.",
+      file: "",   // wpisz link do .exe z GitHub Releases, gdy instalator będzie gotowy
+      soonLabel: "Instalator wkrótce",
+      fallback: "win-portable",
       size: "",
       sha256: "",
     },
@@ -50,7 +54,9 @@ window.SITE_CONFIG = {
       title: "Windows ARM64",
       subtitle:
         "Dla procesorów ARM (np. Snapdragon X). To ten sam instalator co x64 — działa dzięki emulacji wbudowanej w Windows 11.",
-      file: "downloads/AsystentGlosowy-4.3-win-x64.exe",
+      file: "",   // ten sam link co w Windows x64
+      soonLabel: "Instalator wkrótce",
+      fallback: "win-portable",
       size: "",
       sha256: "",
     },
@@ -59,8 +65,8 @@ window.SITE_CONFIG = {
       os: "windows",
       title: "Windows Portable",
       subtitle: "Archiwum ZIP — bez instalacji, uruchom z dowolnego folderu",
-      file: "downloads/AsystentGlosowy-4.3-win-portable.zip",
-      size: "",
+      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/download/v4.3/AsystentGlosowy.zip",
+      size: "164 MB",
       sha256: "",
     },
     {
@@ -77,15 +83,15 @@ window.SITE_CONFIG = {
       os: "linux",
       title: "Linux",
       subtitle: "AppImage dla systemów x86_64 (X11 i Wayland)",
-      file: "downloads/AsystentGlosowy-4.3-x86_64.AppImage",
-      size: "",
+      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/download/v4.3/AsystentGlosowy-4.3-x86_64.AppImage",
+      size: "163 MB",
       sha256: "",
     },
   ],
 
   // Wskazówka pod kartami pobierania (puste = brak)
   downloadsNote:
-    "Masz komputer z procesorem ARM? Pobierz zwykły instalator x64 — Windows 11 uruchomi go przez wbudowaną emulację. " +
+    "Masz komputer z procesorem ARM? Wersje dla Windows x64 działają też na ARM64 — Windows 11 uruchomi je przez wbudowaną emulację. " +
     "Przy pierwszym uruchomieniu program pobiera model rozpoznawania mowy (model „small” ma ok. 0,5 GB), później działa bez internetu.",
 
   // Najważniejsze funkcje (sekcja „O projekcie”). Ikony: dowolne emoji.
@@ -147,6 +153,60 @@ window.SITE_CONFIG = {
   ],
 
   // Lista zmian — najnowsza wersja na górze. Puste [] = sekcja ukryta.
-  // Przykład: { version: "4.3", date: "2026-12-04", changes: ["Nowa funkcja…", "Poprawka…"] }
-  changelog: [],
+  // Każda grupa ("4.x") to lista wersji; tekst w `odwrotnych apostrofach` wyświetla się jako kod.
+  // Grupy od indeksu changelogOpen w górę są zwinięte pod „Starsze wersje”.
+  changelogIntro:
+    "Tylko najważniejsze zmiany. Numeracja zaczyna się od wersji 2.2 (pierwsza z możliwością ustawień), a każda zmiana programu podnosi wersję o 0,1.",
+  changelogOpen: 1,
+  changelog: [
+    {
+      group: "4.x",
+      versions: [
+        { v: "4.3", text: "Wersja na Linuksa (AppImage). Działa X11 i Wayland (klawisze, schowek, głośność, multimedia, okna, zrzuty ekranu, głosy espeak-ng / Speech Dispatcher, aplikacje z wpisów `.desktop`), opcjonalnie karta NVIDIA. Windows działa jak dotąd." },
+        { v: "4.2", text: "Gdy program stoi w katalogu bez prawa zapisu (np. `Program Files`), dane trafiają do `%APPDATA%\\AsystentGlosowy`. Umożliwia to instalator Windows." },
+        { v: "4.1", text: "Kolejne języki jako pliki `jezyk_<kod>.json` obok programu, wykrywane automatycznie i dodawane do listy w panelu." },
+        { v: "4.0", text: "Język angielski (interfejs, komendy, dyktowanie, głosy) i lista wyboru języka w panelu." },
+      ],
+    },
+    {
+      group: "3.x",
+      versions: [
+        { v: "3.9", text: "Test mikrofonu w ustawieniach zaawansowanych (pasek głośności z progiem wykrywania mowy)." },
+        { v: "3.8", text: "Dyktowanie (`dyktuj`): ciągłe wpisywanie mówionego tekstu, interpunkcja, `cofnij`, `koniec dyktowania`; zawsze online. Poprawione wpisywanie polskich znaków (przez schowek)." },
+        { v: "3.6", text: "Komenda `otwórz przeglądarkę incognito`. Przeglądarka jest wykrywana na podstawie domyślnej w systemie (poprawka: Chrome otwierał się w zwykłym trybie)." },
+        { v: "3.4", text: "Własne skróty klawiaturowe przypisywane do komend głosowych." },
+        { v: "3.3", text: "Zmiana fraz komend ręcznie w `ustawienia.json`, usunięte wbudowane uruchamianie Minecrafta (użytkownik dodaje je sam jako własną aplikację), ukryta niespodzianka na ekranie startowym." },
+        { v: "3.2", text: "Komendy `która godzina`, `podaj datę`, `jaka jest pogoda`, poprawki rozpoznawania online (FLAC)." },
+        { v: "3.1", text: "Budowanie programu do `.exe` (PyInstaller), obsługa folderu `modele/` z modelem Whisper bez pobierania." },
+        { v: "3.0", text: "Głos asystenta do wyboru: głosy systemowe (SAPI5) i neuronowe głosy online (Edge)." },
+      ],
+    },
+    {
+      group: "2.x",
+      versions: [
+        { v: "2.9", text: "Przycisk zatrzymania asystenta w okienku (wraca do ekranu startowego) i pierwsza wersja wyboru głosu." },
+        { v: "2.8", text: "Własna animacja GIF w okienku, wybierana w panelu." },
+        { v: "2.7", text: "Ekran „Komendy” z listą wszystkich komend." },
+        { v: "2.6", text: "Ustawienia zaawansowane (progi, dokładność Whisper, czułość mikrofonu)." },
+        { v: "2.5", text: "Własne aplikacje uruchamiane komendą głosową." },
+        { v: "2.4", text: "Stabilniejszy ekran startowy (model wczytuje się w tle bez zawieszania okna)." },
+        { v: "2.1 – 2.3", text: "Ustawienia w ekranie startowym (tryb, model, urządzenie, słowo aktywujące, róg okienka, animacja) zapisywane w `ustawienia.json`." },
+        { v: "2.0", text: "Ekran startowy z GUI." },
+      ],
+    },
+    {
+      group: "1.x",
+      versions: [
+        { v: "1.8", text: "Rozpoznawanie modelem Whisper." },
+        { v: "1.7", text: "Okienko z komunikatami." },
+        { v: "1.6", text: "Przełączanie trybów online i offline." },
+        { v: "1.5", text: "Więcej funkcji: głośność, multimedia itd." },
+        { v: "1.4", text: "Rozpoznawanie offline za pomocą Vosk." },
+        { v: "1.3", text: "Odpowiedzi głosowe." },
+        { v: "1.2", text: "Słowo aktywujące „komputer”." },
+        { v: "1.1", text: "Pierwsze komendy i dopasowywanie fraz." },
+        { v: "1.0", text: "Rozpoznawanie „cześć” przez Google." },
+      ],
+    },
+  ],
 };

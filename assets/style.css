@@ -203,3 +203,20 @@ nav a:hover { color: var(--text); text-decoration: none; }
 .doc .dl svg { width: 16px; height: 16px; }
 .doc-open { font-size: 0.9rem; }
 .more { margin: 20px 0 0; color: var(--muted); }
+
+/* Changelog */
+.release ul { list-style: none; padding: 0; display: grid; gap: 10px; }
+.release li { display: flex; gap: 14px; }
+.release .ver {
+  flex: 0 0 auto; min-width: 70px; text-align: center; align-self: flex-start;
+  padding: 1px 8px; border-radius: 999px; font-weight: 700; font-size: 0.82rem;
+  background: var(--accent-soft); color: var(--accent);
+}
+.release li > span:last-child { color: var(--muted); }
+.release code, .doc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em;
+  background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 0 5px;
+}
+.older { margin-top: 28px; }
+.older summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.older .release:first-of-type { margin-top: 18px; }
