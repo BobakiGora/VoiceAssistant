@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pobierz aplikację</title>
+  <meta name="description" content="Strona pobierania aplikacji dla Windows, macOS i Linux.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#" class="brand"><span class="brand-mark" aria-hidden="true"></span><span data-bind="app.name"></span></a>
+      <nav>
+        <a href="#pobierz">Pobierz</a>
+        <a href="#o-projekcie">O projekcie</a>
+        <a href="#wymagania">Wymagania</a>
+        <a href="#zmiany">Zmiany</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="pill">Wersja <span data-bind="app.version"></span> · <span id="release-date"></span></p>
+        <h1 data-bind="app.name"></h1>
+        <p class="lead" data-bind="app.tagline"></p>
+        <div class="hero-cta">
+          <a id="primary-download" class="btn btn-primary" href="#pobierz">
+            <span class="btn-icon" id="primary-icon"></span>
+            <span>
+              <strong id="primary-label">Pobierz</strong>
+              <small id="primary-sub">Wybierz wersję poniżej</small>
+            </span>
+          </a>
+          <a class="btn btn-ghost" href="#pobierz">Wszystkie wersje</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- POBIERANIE -->
+    <section id="pobierz" class="section">
+      <div class="wrap">
+        <h2>Pobierz</h2>
+        <p class="section-lead">Wybierz wersję dla swojego systemu. Wykryta przez nas platforma jest wyróżniona.</p>
+
+        <div class="os-group" data-os="windows">
+          <h3><span class="os-icon" data-icon="windows"></span>Windows</h3>
+          <div class="cards" data-cards="windows"></div>
+        </div>
+        <div class="os-row">
+          <div class="os-group" data-os="macos">
+            <h3><span class="os-icon" data-icon="macos"></span>macOS</h3>
+            <div class="cards" data-cards="macos"></div>
+          </div>
+          <div class="os-group" data-os="linux">
+            <h3><span class="os-icon" data-icon="linux"></span>Linux</h3>
+            <div class="cards" data-cards="linux"></div>
+          </div>
+        </div>
+        <p class="hint">Nie wiesz, którą wersję Windows wybrać? Otwórz <em>Ustawienia → System → Informacje</em> i sprawdź „Typ systemu”. „Procesor oparty na architekturze ARM” oznacza ARM64, w każdym innym przypadku wybierz x64.</p>
+      </div>
+    </section>
+
+    <!-- O PROJEKCIE -->
+    <section id="o-projekcie" class="section alt">
+      <div class="wrap">
+        <h2>O projekcie</h2>
+        <p class="about" data-bind="app.description"></p>
+        <div class="features" id="features"></div>
+        <dl class="facts">
+          <div><dt>Autor</dt><dd data-bind="app.author"></dd></div>
+          <div><dt>Licencja</dt><dd data-bind="app.license"></dd></div>
+          <div><dt>Aktualna wersja</dt><dd data-bind="app.version"></dd></div>
+          <div id="fact-repo"><dt>Kod źródłowy</dt><dd><a id="repo-link" target="_blank" rel="noopener">Repozytorium</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- WYMAGANIA -->
+    <section id="wymagania" class="section">
+      <div class="wrap">
+        <h2>Wymagania systemowe</h2>
+        <ul class="reqs" id="requirements"></ul>
+      </div>
+    </section>
+
+    <!-- ZMIANY -->
+    <section id="zmiany" class="section alt">
+      <div class="wrap">
+        <h2>Lista zmian</h2>
+        <div id="changelog"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> <span data-bind="app.author"></span></span>
+      <span id="footer-contact"></span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
