@@ -10,6 +10,8 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
     linux:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>',
+    doc:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
     download:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   };
@@ -150,6 +152,26 @@
       )
       .join("");
   }
+
+  // ---- Dokumentacja ----
+  const docs = cfg.docs || [];
+  if (!docs.length) document.getElementById("docs-block").remove();
+  else
+    document.getElementById("docs").innerHTML = docs
+      .map(
+        (d) => `<div class="doc">
+          <div class="doc-icon">${ICONS.doc}</div>
+          <div class="doc-body"><h4>${esc(d.title)}</h4><p>${esc(d.text)}</p>
+            <div class="doc-actions">
+              <a class="dl" href="${esc(d.file)}" download>${ICONS.download}Pobierz</a>
+            </div></div></div>`
+      )
+      .join("");
+
+  const more = document.getElementById("commands-more");
+  if (more && cfg.commandsDocFile)
+    more.innerHTML = `Pełna lista ponad 40 komend: <a href="${esc(cfg.commandsDocFile)}" download>pobierz ${esc(fileName(cfg.commandsDocFile))}</a>`;
+  else if (more) more.remove();
 
   // ---- Wymagania ----
   document.getElementById("requirements").innerHTML = (cfg.requirements || [])

@@ -185,3 +185,21 @@ nav a:hover { color: var(--text); text-decoration: none; }
 }
 .reqs strong { min-width: 140px; }
 @media (max-width: 560px) { .reqs li { flex-direction: column; gap: 2px; } }
+
+/* Docs */
+.sub-h { margin: 48px 0 16px; font-size: 1.25rem; }
+.docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.doc { display: flex; gap: 16px; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.doc-icon svg { width: 34px; height: 34px; color: var(--accent); }
+.doc h4 { margin: 0 0 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.doc p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.doc-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.doc .dl {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 10px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 0.9rem;
+}
+.doc .dl:hover { background: var(--accent); color: #fff; text-decoration: none; }
+.doc .dl svg { width: 16px; height: 16px; }
+.doc-open { font-size: 0.9rem; }
+.more { margin: 20px 0 0; color: var(--muted); }

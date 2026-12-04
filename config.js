@@ -120,6 +120,22 @@ window.SITE_CONFIG = {
     },
   ],
 
+  // Dokumentacja do pobrania (sekcja „O projekcie”). Puste [] = brak.
+  docs: [
+    {
+      title: "README.md",
+      text: "Opis programu: funkcje, wymagania, pierwsze kroki, uruchamianie z wiersza poleceń i prywatność.",
+      file: "docs/README.md",
+    },
+    {
+      title: "COMMANDS.md",
+      text: "Pełna lista komend z opisami, zasady dyktowania, własne aplikacje i skróty oraz angielskie odpowiedniki.",
+      file: "docs/COMMANDS.md",
+    },
+  ],
+  // Link pod przykładowymi komendami (puste = brak)
+  commandsDocFile: "docs/COMMANDS.md",
+
   // Wymagania systemowe
   requirements: [
     { os: "Windows", text: "Windows 10 lub 11, 64-bit (ARM64 przez emulację x64 w Windows 11)" },
