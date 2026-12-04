@@ -24,7 +24,7 @@ window.SITE_CONFIG = {
       "aktywujące (domyślnie „komputer”) i polecenie. Rozpoznawanie mowy domyślnie działa lokalnie " +
       "(model Whisper), więc nic nie opuszcza komputera. Opcjonalnie można włączyć dokładniejsze " +
       "rozpoznawanie przez Google. Program ma interfejs po polsku i angielsku.",
-    version: "4.3",
+    version: "4.4",
     releaseDate: "",      // np. "2026-12-04" — puste = nie pokazuj daty
     license: "Freeware",  // pełna treść: docs/LICENCJA.txt
     author: "BobakiGora",
@@ -65,8 +65,8 @@ window.SITE_CONFIG = {
       os: "windows",
       title: "Windows Portable",
       subtitle: "Archiwum ZIP — bez instalacji, uruchom z dowolnego folderu",
-      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/download/v4.3/AsystentGlosowy.zip",
-      size: "164 MB",
+      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/download/v4.4/AsystentGlosowy.zip",
+      size: "",
       sha256: "",
     },
     {
@@ -83,8 +83,8 @@ window.SITE_CONFIG = {
       os: "linux",
       title: "Linux",
       subtitle: "AppImage dla systemów x86_64 (X11 i Wayland)",
-      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/download/v4.3/AsystentGlosowy-4.3-x86_64.AppImage",
-      size: "163 MB",
+      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/download/v4.4/AsystentGlosowy-4.4-x86_64.AppImage",
+      size: "133 MB",
       sha256: "",
     },
   ],
@@ -150,7 +150,7 @@ window.SITE_CONFIG = {
   // Wymagania systemowe
   requirements: [
     { os: "Windows", text: "Windows 10 lub 11, 64-bit (ARM64 przez emulację x64 w Windows 11)" },
-    { os: "Linux", text: "x86_64, X11 lub Wayland (na Waylandzie część komend wymaga ydotool)" },
+    { os: "Linux", text: "x86_64, X11 lub Wayland (na Waylandzie część komend wymaga ydotool). Do głosów online potrzebny jest odtwarzacz: mpv, ffplay, mpg123 lub VLC — bez niego asystent mówi głosem systemowym." },
     { os: "macOS", text: "Wychodzi wkrótce..." },
     { os: "Mikrofon", text: "Wymagany" },
     { os: "Internet", text: "Tylko przy pierwszym pobraniu modelu oraz w trybie online, przy dyktowaniu i głosach Edge" },
@@ -167,6 +167,7 @@ window.SITE_CONFIG = {
     {
       group: "4.x",
       versions: [
+        { v: "4.4", text: "Na Linuksie głosy online odtwarza zewnętrzny program (mpv, ffplay, mpg123 lub VLC); bez żadnego z nich asystent mówi głosem systemowym. Nowy komunikat o braku odtwarzacza (PL i EN). Mniejsza paczka: AppImage ma 133 MB zamiast 170 MB, bo program nie zawiera już FFmpeg." },
         { v: "4.3", text: "Wersja na Linuksa (AppImage). Działa X11 i Wayland (klawisze, schowek, głośność, multimedia, okna, zrzuty ekranu, głosy espeak-ng / Speech Dispatcher, aplikacje z wpisów `.desktop`), opcjonalnie karta NVIDIA. Windows działa jak dotąd." },
         { v: "4.2", text: "Gdy program stoi w katalogu bez prawa zapisu (np. `Program Files`), dane trafiają do `%APPDATA%\\AsystentGlosowy`. Umożliwia to instalator Windows." },
         { v: "4.1", text: "Kolejne języki jako pliki `jezyk_<kod>.json` obok programu, wykrywane automatycznie i dodawane do listy w panelu." },

@@ -38,10 +38,10 @@ Copyright (c) 2026 BobakiGora. Wszelkie prawa zastrzeżone.
 
 6. KOMPONENTY INNYCH AUTORÓW
    Program zawiera biblioteki i modele innych autorów (m.in. faster-whisper,
-   modele Whisper, edge-tts, SpeechRecognition, PyAV/FFmpeg), które podlegają
-   własnym licencjom, w tym licencjom typu open source (np. MIT, BSD, Apache 2.0,
-   MPL 2.0, LGPL 3.0). Ich wykaz i treść licencji znajdują się w pliku
-   THIRD_PARTY_LICENSES dołączonym do Programu. Niniejsza licencja nie ogranicza
+   modele Whisper, edge-tts, SpeechRecognition, python-xlib), które podlegają
+   własnym licencjom, w tym licencjom typu open source (np. MIT, BSD,
+   Apache 2.0, MPL 2.0, LGPL 2.1, LGPL 3.0, GPL 2.0). Ich wykaz i treść licencji
+   znajdują się w pliku THIRD_PARTY_LICENSES dołączonym do Programu. Niniejsza licencja nie ogranicza
    praw, jakie przysługują Ci na podstawie licencji tych komponentów — w razie
    sprzeczności pierwszeństwo mają warunki licencji danego komponentu.
 
@@ -122,10 +122,10 @@ This is a translation. In case of any discrepancy, the Polish version prevails.
 
 6. THIRD-PARTY COMPONENTS
    The Software includes libraries and models by other authors (including
-   faster-whisper, Whisper models, edge-tts, SpeechRecognition, PyAV/FFmpeg)
+   faster-whisper, Whisper models, edge-tts, SpeechRecognition, python-xlib)
    which are subject to their own licenses, including open source licenses
-   (e.g. MIT, BSD, Apache 2.0, MPL 2.0, LGPL 3.0). They are listed, together
-   with their license texts, in the THIRD_PARTY_LICENSES file included with the
+   (e.g. MIT, BSD, Apache 2.0, MPL 2.0, LGPL 2.1, LGPL 3.0, GPL 2.0). They are
+   listed, together with their license texts, in the THIRD_PARTY_LICENSES file included with the
    Software. This license does not limit any rights you have under the licenses
    of those components; in case of conflict, the component's license prevails.
 
