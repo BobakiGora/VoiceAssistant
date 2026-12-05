@@ -11,6 +11,10 @@
  *   b) albo podać pełny adres URL, np. do GitHub Releases:
  *      "https://github.com/uzytkownik/repo/releases/download/v1.0.0/plik.zip"
  *
+ *  Linki ".../releases/latest/download/NAZWA" zawsze prowadzą do pliku
+ *  z najnowszego wydania — przy nowej wersji wystarczy dodać release
+ *  z plikami o tych samych nazwach i zmienić tu "version", "size" i "sha256".
+ *
  *  Pole z pustym tekstem "" jest na stronie ukrywane.
  * ===============================================================
  */
@@ -41,12 +45,10 @@ window.SITE_CONFIG = {
       id: "win-x64",
       os: "windows",
       title: "Windows x64",
-      subtitle: "Instalator dla procesorów Intel / AMD (64-bit). Do czasu jego wydania użyj wersji Portable.",
-      file: "",   // wpisz link do .exe z GitHub Releases, gdy instalator będzie gotowy
-      soonLabel: "Instalator wkrótce",
-      fallback: "win-portable",
-      size: "",
-      sha256: "",
+      subtitle: "Instalator dla procesorów Intel / AMD (64-bit)",
+      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/latest/download/AsystentGlosowy-win-x64.exe",
+      size: "1,0 GB",
+      sha256: "78cd60a3538d578d42e9d75f857e95339d20b9d24dc1342882c105f4fb185ea8",
     },
     {
       id: "win-arm64",
@@ -54,20 +56,18 @@ window.SITE_CONFIG = {
       title: "Windows ARM64",
       subtitle:
         "Dla procesorów ARM (np. Snapdragon X). To ten sam instalator co x64 — działa dzięki emulacji wbudowanej w Windows 11.",
-      file: "",   // ten sam link co w Windows x64
-      soonLabel: "Instalator wkrótce",
-      fallback: "win-portable",
-      size: "",
-      sha256: "",
+      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/latest/download/AsystentGlosowy-win-x64.exe",   // ten sam plik co Windows x64
+      size: "1,0 GB",
+      sha256: "78cd60a3538d578d42e9d75f857e95339d20b9d24dc1342882c105f4fb185ea8",
     },
     {
       id: "win-portable",
       os: "windows",
       title: "Windows Portable",
       subtitle: "Archiwum ZIP — bez instalacji, uruchom z dowolnego folderu",
-      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/download/v4.4/AsystentGlosowy.zip",
-      size: "",
-      sha256: "",
+      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/latest/download/AsystentGlosowy.zip",
+      size: "137 MB",
+      sha256: "c9887ef07bf829f8e10132347a6c899838f030e3942e2e9c1297bbb9f98fd14e",
     },
     {
       id: "macos",
@@ -83,9 +83,9 @@ window.SITE_CONFIG = {
       os: "linux",
       title: "Linux",
       subtitle: "AppImage dla systemów x86_64 (X11 i Wayland)",
-      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/download/v4.4/AsystentGlosowy-4.4-x86_64.AppImage",
-      size: "133 MB",
-      sha256: "",
+      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/latest/download/AsystentGlosowy-x86_64.AppImage",
+      size: "149 MB",
+      sha256: "0565388deaf784919716cb5554e338820459cb665db1b47fe8f8bc9a98228953",
     },
   ],
 
@@ -167,7 +167,7 @@ window.SITE_CONFIG = {
     {
       group: "4.x",
       versions: [
-        { v: "4.4", text: "Na Linuksie głosy online odtwarza zewnętrzny program (mpv, ffplay, mpg123 lub VLC); bez żadnego z nich asystent mówi głosem systemowym. Nowy komunikat o braku odtwarzacza (PL i EN). Mniejsza paczka: AppImage ma 133 MB zamiast 170 MB, bo program nie zawiera już FFmpeg." },
+        { v: "4.4", text: "Na Linuksie głosy online odtwarza zewnętrzny program (mpv, ffplay, mpg123 lub VLC); bez żadnego z nich asystent mówi głosem systemowym. Nowy komunikat o braku odtwarzacza (PL i EN). Mniejsza paczka, bo program nie zawiera już FFmpeg." },
         { v: "4.3", text: "Wersja na Linuksa (AppImage). Działa X11 i Wayland (klawisze, schowek, głośność, multimedia, okna, zrzuty ekranu, głosy espeak-ng / Speech Dispatcher, aplikacje z wpisów `.desktop`), opcjonalnie karta NVIDIA. Windows działa jak dotąd." },
         { v: "4.2", text: "Gdy program stoi w katalogu bez prawa zapisu (np. `Program Files`), dane trafiają do `%APPDATA%\\AsystentGlosowy`. Umożliwia to instalator Windows." },
         { v: "4.1", text: "Kolejne języki jako pliki `jezyk_<kod>.json` obok programu, wykrywane automatycznie i dodawane do listy w panelu." },
