@@ -32,7 +32,7 @@ window.SITE_CONFIG = {
     releaseDate: "",      // np. "2026-12-04" — puste = nie pokazuj daty
     license: "Freeware",  // pełna treść: docs/LICENCJA.txt
     author: "BobakiGora",
-    repoUrl: "",          // np. "https://github.com/BobakiGora/asystent-pobieranie"
+    repoUrl: "",          // np. "https://github.com/BobakiGora/VoiceAssistant"
     contactEmail: "",     // np. "kontakt@example.com"
   },
 
@@ -46,7 +46,7 @@ window.SITE_CONFIG = {
       os: "windows",
       title: "Windows x64",
       subtitle: "Instalator dla procesorów Intel / AMD (64-bit)",
-      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/latest/download/AsystentGlosowy-win-x64.exe",
+      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/AsystentGlosowy-win-x64.exe",
       size: "1,0 GB",
       sha256: "78cd60a3538d578d42e9d75f857e95339d20b9d24dc1342882c105f4fb185ea8",
     },
@@ -56,7 +56,7 @@ window.SITE_CONFIG = {
       title: "Windows ARM64",
       subtitle:
         "Dla procesorów ARM (np. Snapdragon X). To ten sam instalator co x64 — działa dzięki emulacji wbudowanej w Windows 11.",
-      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/latest/download/AsystentGlosowy-win-x64.exe",   // ten sam plik co Windows x64
+      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/AsystentGlosowy-win-x64.exe",   // ten sam plik co Windows x64
       size: "1,0 GB",
       sha256: "78cd60a3538d578d42e9d75f857e95339d20b9d24dc1342882c105f4fb185ea8",
     },
@@ -65,7 +65,7 @@ window.SITE_CONFIG = {
       os: "windows",
       title: "Windows Portable",
       subtitle: "Archiwum ZIP — bez instalacji, uruchom z dowolnego folderu",
-      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/latest/download/AsystentGlosowy.zip",
+      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/AsystentGlosowy.zip",
       size: "137 MB",
       sha256: "c9887ef07bf829f8e10132347a6c899838f030e3942e2e9c1297bbb9f98fd14e",
     },
@@ -83,7 +83,7 @@ window.SITE_CONFIG = {
       os: "linux",
       title: "Linux",
       subtitle: "AppImage dla systemów x86_64 (X11 i Wayland)",
-      file: "https://github.com/BobakiGora/asystent-pobieranie/releases/latest/download/AsystentGlosowy-x86_64.AppImage",
+      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/AsystentGlosowy-x86_64.AppImage",
       size: "149 MB",
       sha256: "0565388deaf784919716cb5554e338820459cb665db1b47fe8f8bc9a98228953",
     },
