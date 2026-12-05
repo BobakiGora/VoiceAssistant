@@ -220,3 +220,11 @@ nav a:hover { color: var(--text); text-decoration: none; }
 .older { margin-top: 28px; }
 .older summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .older .release:first-of-type { margin-top: 18px; }
+
+/* Extra downloads (e.g. NVIDIA libraries) */
+.card .extra { margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 6px; }
+.card .dl.dl-extra { margin-top: 0; background: transparent; border: 1px solid var(--border); color: var(--text); }
+.card .dl.dl-extra:hover { background: var(--accent-soft); color: var(--accent); }
+.card .dl.dl-extra.disabled { opacity: 0.5; cursor: not-allowed; color: var(--muted); }
+.card .dl.dl-extra.disabled:hover { background: transparent; color: var(--muted); }
+.card .extra-note { margin: 0; font-size: 0.82rem; flex: 0; }

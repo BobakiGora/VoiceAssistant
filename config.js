@@ -40,12 +40,15 @@ window.SITE_CONFIG = {
   // Wpis bez "file" (pusty tekst) pokazuje się jako „wkrótce” — bez przycisku pobierania.
   //   "soonLabel" — napis zamiast przycisku (domyślnie „Wkrótce”),
   //   "fallback"  — id wersji, którą polecić zamiast niedostępnej (np. Portable zamiast instalatora).
+  //   "extras"    — dodatkowe pliki pod głównym przyciskiem karty:
+  //                 { label, file, size, sha256, note, enabled }
+  //                 enabled: false = przycisk widoczny, ale wyłączony (np. plik jeszcze nie wysłany).
   downloads: [
     {
       id: "win-x64",
       os: "windows",
       title: "Windows x64",
-      subtitle: "Instalator dla procesorów Intel / AMD (64-bit)",
+      subtitle: "Instalator dla procesorów Intel / AMD (64-bit). Zawiera biblioteki NVIDIA (CUDA) do przyspieszenia rozpoznawania na karcie graficznej.",
       file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/AsystentGlosowy-win-x64.exe",
       size: "1,0 GB",
       sha256: "78cd60a3538d578d42e9d75f857e95339d20b9d24dc1342882c105f4fb185ea8",
@@ -64,10 +67,20 @@ window.SITE_CONFIG = {
       id: "win-portable",
       os: "windows",
       title: "Windows Portable",
-      subtitle: "Archiwum ZIP — bez instalacji, uruchom z dowolnego folderu",
+      subtitle: "Archiwum ZIP — bez instalacji, uruchom z dowolnego folderu. Nie zawiera bibliotek NVIDIA — jeśli masz kartę NVIDIA, pobierz je osobno.",
       file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/AsystentGlosowy.zip",
       size: "137 MB",
       sha256: "c9887ef07bf829f8e10132347a6c899838f030e3942e2e9c1297bbb9f98fd14e",
+      extras: [
+        {
+          label: "Biblioteki NVIDIA",
+          file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/nvidia.7z",
+          size: "",
+          sha256: "",
+          note: "Opcjonalne — tylko dla kart NVIDIA (CUDA).",
+          enabled: false,   // zmień na true, gdy nvidia.7z będzie w release
+        },
+      ],
     },
     {
       id: "macos",

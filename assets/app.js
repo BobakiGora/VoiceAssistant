@@ -64,6 +64,17 @@
           const meta = [d.size && `Rozmiar: ${esc(d.size)}`, d.sha256 && `SHA-256: ${esc(d.sha256)}`]
             .filter(Boolean)
             .join("<br>");
+          const extras = (d.extras || [])
+            .map((x) => {
+              const ext = esc(fileName(x.file || "").split(".").pop());
+              const xmeta = [x.size && `Rozmiar: ${esc(x.size)}`, x.sha256 && `SHA-256: ${esc(x.sha256)}`].filter(Boolean).join("<br>");
+              const btn = x.enabled && x.file
+                ? `<a class="dl dl-extra" href="${esc(x.file)}" download>${ICONS.download}${esc(x.label)} <span class="ext">.${ext}</span></a>`
+                : `<span class="dl dl-extra disabled" aria-disabled="true" title="Plik jeszcze niedostępny">${ICONS.download}${esc(x.label)} <span class="ext">.${ext}</span> · wkrótce</span>`;
+              return `<div class="extra">${btn}${x.note ? `<p class="extra-note">${esc(x.note)}</p>` : ""}${
+                x.enabled && xmeta ? `<div class="meta">${xmeta}</div>` : ""}</div>`;
+            })
+            .join("");
           return `
           <article class="card${rec ? " recommended" : ""}${d.file ? "" : " soon"}" id="dl-${esc(d.id)}">
             ${rec ? '<span class="badge">Zalecane dla Ciebie</span>' : ""}
@@ -71,6 +82,7 @@
             <p>${esc(d.subtitle)}</p>
             ${meta ? `<div class="meta">${meta}</div>` : ""}
             ${action}
+            ${extras}
           </article>`;
         })
         .join("");
