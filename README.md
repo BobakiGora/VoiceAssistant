@@ -40,4 +40,4 @@ This repository contains the program's download page, available in English, Poli
 
 ## Important information
 
-The program was created with the help of AI. This is new project, so when you find any bugs please 
+The program was created with the help of AI. This is new project, so when you find any bugs please contact with me on email 
