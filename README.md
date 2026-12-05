@@ -2,7 +2,9 @@
 
 Asystent głosowy dla **Windows i Linuksa**, sterowany komendami. Wystarczy powiedzieć słowo aktywujące i polecenie, np. „komputer, wycisz” albo „komputer, otwórz przeglądarkę”.
 
-Mowa jest domyślnie rozpoznawana **lokalnie** (model Whisper), więc nagrania nie opuszczają komputera. Opcjonalnie można włączyć dokładniejsze rozpoznawanie przez Google.
+Mowa jest domyślnie rozpoznawana **lokalnie** (model Whisper), więc nagrania nie opuszczają komputera. Opcjonalnie można włączyć dokładniejsze rozpoznawanie przez Google
+
+**To repozytorium zawiera kod strony. Wejdź na stronę projektu lub w Releases aby pobrać program**
 
 ## Najważniejsze funkcje
 
