@@ -35,3 +35,7 @@ Na Windows ARM64 instalator x64 działa przez emulację wbudowaną w Windows 11.
 Program jest **darmowy (freeware)**, także do użytku komercyjnego. Jego kod źródłowy nie jest udostępniany. Szczegóły są w pliku [LICENCJA.txt](docs/LICENCJA.txt).
 
 To repozytorium zawiera stronę pobierania programu. Teksty i linki strony ustawia się w pliku `config.js`.
+
+## Ważne informacje
+
+Program został stworzony z użyciem AI
