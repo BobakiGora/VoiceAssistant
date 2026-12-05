@@ -58,9 +58,9 @@ window.SITE_CONFIG = {
         {
           id: "nvidia",
           file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/nvidia.7z",
-          size: "",
-          sha256: "",
-          enabled: false, // set to true once nvidia.7z is in the release
+          size: "881 MB",
+          sha256: "f62ad2c6fb45bbb2a78f094d719e07ace60984907c4fb1d92ef5f39da0e6ec36",
+          enabled: true, // set to true once nvidia.7z is in the release
         },
       ],
     },
