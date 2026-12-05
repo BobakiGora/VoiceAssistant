@@ -1,47 +1,37 @@
-# Strona pobierania aplikacji
+# VoiceAssistant — Asystent głosowy
 
-Statyczna strona (HTML + CSS + JS, bez frameworków i bez budowania).
+Asystent głosowy dla **Windows i Linuksa**, sterowany komendami. Wystarczy powiedzieć słowo aktywujące i polecenie, np. „komputer, wycisz” albo „komputer, otwórz przeglądarkę”.
 
-## Struktura
+Mowa jest domyślnie rozpoznawana **lokalnie** (model Whisper), więc nagrania nie opuszczają komputera. Opcjonalnie można włączyć dokładniejsze rozpoznawanie przez Google.
 
-```
-strona/
-├── index.html        ← szkielet strony (nie trzeba edytować)
-├── config.js         ← WSZYSTKIE teksty i linki — edytuj tutaj
-├── assets/
-│   ├── style.css
-│   └── app.js
-├── docs/             ← README.md, COMMANDS.md i LICENCJA.txt programu (do pobrania ze strony)
-└── downloads/        ← tu wrzuć pliki instalacyjne
-```
+## Najważniejsze funkcje
 
-## Jak dostosować
+- ponad 40 komend: okna, głośność, multimedia, zrzuty ekranu, minutniki, przeglądarka i inne,
+- dyktowanie tekstu do dowolnego okna,
+- własne aplikacje i skróty klawiaturowe uruchamiane głosem,
+- własne słowo aktywujące,
+- interfejs i komendy po polsku i angielsku.
 
-1. Otwórz `config.js` i uzupełnij nazwę, opis, wersję, autora, licencję itd.
-2. Wrzuć pliki aplikacji do `downloads/` i popraw ich nazwy w sekcji `downloads`
-   (albo podaj pełne adresy URL, np. z GitHub Releases).
-3. Opcjonalnie uzupełnij `size` i `sha256` (suma kontrolna:
-   `sha256sum plik` na Linux/macOS, `Get-FileHash plik` w PowerShell).
+## Pobieranie
 
-## Podgląd lokalny
+Najnowsza wersja jest w zakładce [Releases](../../releases/latest):
 
-```
-cd strona
-python3 -m http.server 8000
-```
-Następnie otwórz http://localhost:8000
+| System | Plik |
+|---|---|
+| Windows x64 / ARM64 | `AsystentGlosowy-win-x64.exe` (instalator) |
+| Windows (bez instalacji) | `AsystentGlosowy.zip` |
+| Linux x86_64 | `AsystentGlosowy-x86_64.AppImage` |
+| macOS | wkrótce |
 
-## Publikacja
+Na Windows ARM64 instalator x64 działa przez emulację wbudowaną w Windows 11.
 
-Wystarczy dowolny hosting plików statycznych: GitHub Pages, Netlify,
-Cloudflare Pages lub zwykły serwer WWW. Uwaga: GitHub Pages ma limit
-100 MB na plik — większe instalatory lepiej trzymać w GitHub Releases
-i wpisać do `config.js` pełne linki.
+## Dokumentacja
 
-## Co robi strona
+- [Opis programu](docs/README.md)
+- [Lista komend](docs/COMMANDS.md)
 
-- Wykrywa system odwiedzającego (Windows x64 / Windows ARM64 / macOS / Linux)
-  i wyróżnia zalecaną wersję oraz ustawia główny przycisk „Pobierz”.
-- Sekcje: pobieranie, o projekcie (opis, funkcje, autor, licencja),
-  wymagania systemowe, lista zmian.
-- Automatyczny tryb jasny/ciemny zgodny z ustawieniami systemu.
+## Licencja
+
+Program jest **darmowy (freeware)**, także do użytku komercyjnego. Jego kod źródłowy nie jest udostępniany. Szczegóły są w pliku [LICENCJA.txt](docs/LICENCJA.txt).
+
+To repozytorium zawiera stronę pobierania programu. Teksty i linki strony ustawia się w pliku `config.js`.
