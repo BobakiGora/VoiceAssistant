@@ -77,7 +77,7 @@ window.SITE_CONFIG = {
           file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/nvidia.7z",
           size: "",
           sha256: "",
-          note: "Opcjonalne — tylko dla kart NVIDIA (CUDA).",
+          note: "Opcjonalne — tylko dla kart NVIDIA (CUDA). Rozpakuj archiwum do folderu z programem.",
           enabled: false,   // zmień na true, gdy nvidia.7z będzie w release
         },
       ],
