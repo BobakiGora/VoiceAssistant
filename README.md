@@ -1,43 +1,43 @@
-# VoiceAssistant — Asystent głosowy
+# VoiceAssistant
 
-Asystent głosowy dla **Windows i Linuksa**, sterowany komendami. Wystarczy powiedzieć słowo aktywujące i polecenie, np. „komputer, wycisz” albo „komputer, otwórz przeglądarkę”.
+A command-driven voice assistant for **Windows and Linux**. Say the wake word and a command, e.g. "computer, mute" or "computer, open browser".
 
-Mowa jest domyślnie rozpoznawana **lokalnie** (model Whisper), więc nagrania nie opuszczają komputera. Opcjonalnie można włączyć dokładniejsze rozpoznawanie przez Google
+Speech is recognized **locally** by default (Whisper model), so recordings never leave your computer. More accurate recognition via Google can optionally be switched on.
 
-**To repozytorium zawiera kod strony. Wejdź na stronę projektu lub w Releases aby pobrać program**
+**This repository contains the code of the website. Visit the project website or [Releases](../../releases/latest) to download the program.**
 
-## Najważniejsze funkcje
+## Main features
 
-- ponad 40 komend: okna, głośność, multimedia, zrzuty ekranu, minutniki, przeglądarka i inne,
-- dyktowanie tekstu do dowolnego okna,
-- własne aplikacje i skróty klawiaturowe uruchamiane głosem,
-- własne słowo aktywujące,
-- interfejs i komendy po polsku i angielsku.
+- 40+ commands: windows, volume, media, screenshots, timers, browser and more,
+- dictation into any window,
+- your own apps and keyboard shortcuts launched by voice,
+- your own wake word,
+- interface and commands in English and Polish.
 
-## Pobieranie
+## Download
 
-Najnowsza wersja jest w zakładce [Releases](../../releases/latest):
+The latest version is under [Releases](../../releases/latest):
 
-| System | Plik |
+| System | File |
 |---|---|
-| Windows x64 / ARM64 | `AsystentGlosowy-win-x64.exe` (instalator) |
-| Windows (bez instalacji) | `AsystentGlosowy.zip` |
+| Windows x64 / ARM64 | `AsystentGlosowy-win-x64.exe` (installer, includes NVIDIA libraries) |
+| Windows (no installation) | `AsystentGlosowy.zip` |
 | Linux x86_64 | `AsystentGlosowy-x86_64.AppImage` |
-| macOS | wkrótce |
+| macOS | coming soon |
 
-Na Windows ARM64 instalator x64 działa przez emulację wbudowaną w Windows 11.
+On Windows ARM64 the x64 installer runs through the emulation built into Windows 11.
 
-## Dokumentacja
+## Documentation
 
-- [Opis programu](docs/README.md)
-- [Lista komend](docs/COMMANDS.md)
+- Program overview: [English](docs/en/README.md) · [Polski](docs/pl/README.md)
+- List of commands: [English](docs/en/COMMANDS.md) · [Polski](docs/pl/COMMANDS.md)
 
-## Licencja
+## License
 
-Program jest **darmowy (freeware)**, także do użytku komercyjnego. Jego kod źródłowy nie jest udostępniany. Szczegóły są w pliku [LICENCJA.txt](docs/LICENCJA.txt).
+The program is **freeware**: free to use, also commercially. Its source code is not published. See [LICENSE.txt](docs/LICENSE.txt).
 
-To repozytorium zawiera stronę pobierania programu. Teksty i linki strony ustawia się w pliku `config.js`.
+This repository contains the program's download page, available in English, Polish, French and German. Links and file details are set in `config.js`, texts in the `lang/` folder.
 
-## Ważne informacje
+## Important information
 
-Program został stworzony z użyciem AI
+The program was created with the help of AI.

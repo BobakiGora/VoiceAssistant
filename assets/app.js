@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   const cfg = window.SITE_CONFIG;
+  const LANGS = window.SITE_LANG || {};
   if (!cfg) return;
 
   const ICONS = {
@@ -16,86 +17,44 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   };
 
+  // ---- Helpers ----
+  const $ = (id) => document.getElementById(id);
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), cfg);
+  const get = (obj, path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), obj);
+  const fill = (tpl, vars) => String(tpl ?? "").replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ""));
   const fileName = (url) => decodeURIComponent(String(url).split("/").pop().split("?")[0]);
-  const fmtDate = (d) => {
-    const dt = new Date(d + "T00:00:00");
-    return isNaN(dt) ? d : dt.toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
+  const extOf = (url) => fileName(url).split(".").pop();
+  // `code` → <code>code</code> (after escaping)
+  const rich = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
+  // "1.0 GB" → "1,0 GB" in languages that use a decimal comma
+  const num = (s, locale) => {
+    const sep = (1.5).toLocaleString(locale).charAt(1);
+    return String(s).replace(/(\d)\.(\d)/g, `$1${sep}$2`);
   };
 
-  // ---- Proste wiązania tekstu ----
-  document.querySelectorAll("[data-bind]").forEach((el) => (el.textContent = get(el.dataset.bind) ?? ""));
-  document.title = `${cfg.app.name} — pobierz`;
-  if (cfg.app.releaseDate) document.getElementById("release-date").textContent = " · " + fmtDate(cfg.app.releaseDate);
-  // Ukryj puste pola w sekcji „O projekcie”
-  document.querySelectorAll(".fact").forEach((el) => {
-    if (!el.querySelector("dd").textContent.trim()) el.remove();
-  });
-  const note = document.getElementById("downloads-note");
-  if (cfg.downloadsNote) note.textContent = cfg.downloadsNote;
-  else note.remove();
-  document.getElementById("year").textContent = new Date().getFullYear();
-  document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon] || ""));
-
-  if (cfg.app.repoUrl) document.getElementById("repo-link").href = cfg.app.repoUrl;
-  else document.getElementById("fact-repo").remove();
-  if (cfg.app.contactEmail) {
-    document.getElementById("footer-contact").innerHTML =
-      `Kontakt: <a href="mailto:${esc(cfg.app.contactEmail)}">${esc(cfg.app.contactEmail)}</a>`;
+  // ---- Language choice: ?lang= → saved choice → browser languages → first configured ----
+  const available = (cfg.languages || Object.keys(LANGS)).filter((l) => LANGS[l]);
+  function pickLanguage() {
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    if (fromUrl && available.includes(fromUrl)) return fromUrl;
+    try {
+      const saved = localStorage.getItem("lang");
+      if (saved && available.includes(saved)) return saved;
+    } catch (_) { /* storage unavailable */ }
+    for (const l of navigator.languages || [navigator.language || ""]) {
+      const code = String(l).toLowerCase().split("-")[0];
+      if (available.includes(code)) return code;
+    }
+    return available[0];
   }
 
-  // ---- Karty pobierania ----
-  function renderCards(recommendedId) {
-    ["windows", "macos", "linux"].forEach((os) => {
-      const box = document.querySelector(`[data-cards="${os}"]`);
-      const items = cfg.downloads.filter((d) => d.os === os);
-      if (!items.length) {
-        box.closest(".os-group").remove();
-        return;
-      }
-      box.innerHTML = items
-        .map((d) => {
-          const rec = d.id === recommendedId && !!d.file;
-          const action = d.file
-            ? `<a class="dl" href="${esc(d.file)}" download>${ICONS.download}Pobierz <span class="ext">.${esc(fileName(d.file).split(".").pop())}</span></a>`
-            : `<span class="soon-tag">${esc(d.soonLabel || "Wkrótce")}</span>`;
-          const meta = [d.size && `Rozmiar: ${esc(d.size)}`, d.sha256 && `SHA-256: ${esc(d.sha256)}`]
-            .filter(Boolean)
-            .join("<br>");
-          const extras = (d.extras || [])
-            .map((x) => {
-              const ext = esc(fileName(x.file || "").split(".").pop());
-              const xmeta = [x.size && `Rozmiar: ${esc(x.size)}`, x.sha256 && `SHA-256: ${esc(x.sha256)}`].filter(Boolean).join("<br>");
-              const btn = x.enabled && x.file
-                ? `<a class="dl dl-extra" href="${esc(x.file)}" download>${ICONS.download}${esc(x.label)} <span class="ext">.${ext}</span></a>`
-                : `<span class="dl dl-extra disabled" aria-disabled="true" title="Plik jeszcze niedostępny">${ICONS.download}${esc(x.label)} <span class="ext">.${ext}</span> · wkrótce</span>`;
-              return `<div class="extra">${btn}${x.note ? `<p class="extra-note">${esc(x.note)}</p>` : ""}${
-                x.enabled && xmeta ? `<div class="meta">${xmeta}</div>` : ""}</div>`;
-            })
-            .join("");
-          return `
-          <article class="card${rec ? " recommended" : ""}${d.file ? "" : " soon"}" id="dl-${esc(d.id)}">
-            ${rec ? '<span class="badge">Zalecane dla Ciebie</span>' : ""}
-            <h4>${esc(d.title)}</h4>
-            <p>${esc(d.subtitle)}</p>
-            ${meta ? `<div class="meta">${meta}</div>` : ""}
-            ${action}
-            ${extras}
-          </article>`;
-        })
-        .join("");
-    });
-  }
-
-  // ---- Wykrywanie systemu ----
+  // ---- Platform detection ----
   async function detect() {
     const ua = navigator.userAgent || "";
     const uad = navigator.userAgentData;
     let os = null;
     let arm = false;
-
     const platform = (uad && uad.platform) || navigator.platform || "";
     if (/win/i.test(platform) || /Windows/i.test(ua)) os = "windows";
     else if (/mac/i.test(platform) || /Mac OS X/i.test(ua)) os = "macos";
@@ -107,111 +66,216 @@
         try {
           const v = await uad.getHighEntropyValues(["architecture"]);
           if (v.architecture === "arm") arm = true;
-        } catch (_) { /* brak dostępu — zostajemy przy x64 */ }
+        } catch (_) { /* no access — assume x64 */ }
+      }
+      return arm ? "win-arm64" : "win-x64";
+    }
+    return os; // "macos", "linux" or null
+  }
+
+  let lang = pickLanguage();
+  let detected = null; // id of the download matching the visitor's system
+
+  // ---- Rendering ----
+  function render() {
+    const L = LANGS[lang];
+    const t = (path) => get(L, path) ?? get(LANGS[available[0]], path) ?? "";
+    const ui = (key, vars) => fill(t("ui." + key), vars || {});
+    const dl = (d) => ({ ...(get(LANGS[available[0]], "downloads." + d.id) || {}), ...(L.downloads[d.id] || {}) });
+
+    document.documentElement.lang = lang;
+    document.title = ui("pageTitle", { name: t("app.name") });
+
+    // Simple text bindings
+    document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+    document.querySelectorAll("[data-icon]").forEach((el) => (el.innerHTML = ICONS[el.dataset.icon] || ""));
+
+    // Language switcher
+    const sw = $("lang-switch");
+    sw.setAttribute("aria-label", ui("language"));
+    sw.innerHTML = available
+      .map((l) => `<button type="button" data-lang="${esc(l)}" lang="${esc(l)}" title="${esc(LANGS[l].label)}"
+        aria-pressed="${l === lang}">${esc(LANGS[l].short || l.toUpperCase())}</button>`)
+      .join("");
+
+    // Version, dates, facts, footer
+    $("version-label").textContent = ui("version", { v: cfg.version });
+    $("release-date").textContent = cfg.releaseDate
+      ? " · " + new Date(cfg.releaseDate + "T00:00:00").toLocaleDateString(L.locale, { day: "numeric", month: "long", year: "numeric" })
+      : "";
+    $("fact-author").textContent = cfg.author || "";
+    $("fact-author").closest(".fact").hidden = !cfg.author;
+    $("fact-version").textContent = cfg.version;
+    $("fact-repo").hidden = !cfg.repoUrl;
+    if (cfg.repoUrl) $("repo-link").href = cfg.repoUrl;
+    $("year").textContent = new Date().getFullYear();
+    $("footer-author").textContent = cfg.author || "";
+    $("footer-contact").innerHTML = cfg.contactEmail
+      ? `${esc(ui("contact"))}: <a href="mailto:${esc(cfg.contactEmail)}">${esc(cfg.contactEmail)}</a>`
+      : "";
+
+    // Download cards
+    ["windows", "macos", "linux"].forEach((os) => {
+      const box = document.querySelector(`[data-cards="${os}"]`);
+      const items = cfg.downloads.filter((d) => d.os === os);
+      box.closest(".os-group").hidden = !items.length;
+      box.innerHTML = items
+        .map((d) => {
+          const tx = dl(d);
+          const rec = d.id === recommendedId() && !!d.file;
+          const meta = [d.size && `${esc(ui("size"))}: ${esc(num(d.size, L.locale))}`, d.sha256 && `SHA-256: ${esc(d.sha256)}`]
+            .filter(Boolean)
+            .join("<br>");
+          const action = d.file
+            ? `<a class="dl" href="${esc(d.file)}" download>${ICONS.download}${esc(ui("download"))} <span class="ext">.${esc(extOf(d.file))}</span></a>`
+            : `<span class="soon-tag">${esc(ui("soon"))}</span>`;
+          const extras = (d.extras || [])
+            .map((x) => {
+              const xt = get(L, "extras." + x.id) || get(LANGS[available[0]], "extras." + x.id) || {};
+              const ext = esc(extOf(x.file || ""));
+              const on = x.enabled && x.file;
+              const xmeta = [x.size && `${esc(ui("size"))}: ${esc(num(x.size, L.locale))}`, x.sha256 && `SHA-256: ${esc(x.sha256)}`].filter(Boolean).join("<br>");
+              const btn = on
+                ? `<a class="dl dl-extra" href="${esc(x.file)}" download>${ICONS.download}<span>${esc(xt.label)} .${ext}</span></a>`
+                : `<span class="dl dl-extra disabled" aria-disabled="true" title="${esc(ui("notAvailable"))}">${ICONS.download}<span>${esc(xt.label)} .${ext} · ${esc(ui("soon").toLowerCase())}</span></span>`;
+              return `<div class="extra">${btn}${xt.note ? `<p class="extra-note">${esc(xt.note)}</p>` : ""}${on && xmeta ? `<div class="meta">${xmeta}</div>` : ""}</div>`;
+            })
+            .join("");
+          return `
+          <article class="card${rec ? " recommended" : ""}${d.file ? "" : " soon"}" id="dl-${esc(d.id)}">
+            ${rec ? `<span class="badge">${esc(ui("recommended"))}</span>` : ""}
+            <h4>${esc(tx.title)}</h4>
+            <p>${esc(tx.subtitle)}</p>
+            ${meta ? `<div class="meta">${meta}</div>` : ""}
+            ${action}
+            ${extras}
+          </article>`;
+        })
+        .join("");
+    });
+    const note = $("downloads-note");
+    note.textContent = t("downloadsNote");
+    note.hidden = !t("downloadsNote");
+
+    // Main download button
+    const btn = $("primary-download");
+    const d = cfg.downloads.find((x) => x.id === recommendedId());
+    btn.removeAttribute("download");
+    btn.href = "#download";
+    if (!d) {
+      $("primary-icon").innerHTML = ICONS.download;
+      $("primary-label").textContent = ui("primaryDefault");
+      $("primary-sub").textContent = ui("primaryDefaultSub");
+    } else {
+      const tx = dl(d);
+      $("primary-icon").innerHTML = ICONS[d.os] || ICONS.download;
+      if (d.file) {
+        btn.href = d.file;
+        btn.setAttribute("download", "");
+        $("primary-label").textContent = ui("primaryFor", { title: tx.title });
+        $("primary-sub").textContent = ui("primarySub", { v: cfg.version, file: fileName(d.file) });
+      } else {
+        $("primary-label").textContent = `${tx.title}: ${tx.subtitle}`;
+        $("primary-sub").textContent = ui("primarySoonSub");
       }
     }
 
-    if (os === "windows") return arm ? "win-arm64" : "win-x64";
-    if (os === "macos") return "macos";
-    if (os === "linux") return "linux";
-    return null;
-  }
+    // Features
+    $("features").innerHTML = (L.features || [])
+      .map((f) => `<div class="feature"><div class="f-icon">${esc(f.icon)}</div><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p></div>`)
+      .join("");
 
-  function setPrimary(id) {
-    const d = cfg.downloads.find((x) => x.id === id);
-    if (!d) return;
-    const btn = document.getElementById("primary-download");
-    if (!d.file) {
-      // Wersja jeszcze niedostępna — przycisk prowadzi do listy wersji
-      document.getElementById("primary-icon").innerHTML = ICONS[d.os] || ICONS.download;
-      document.getElementById("primary-label").textContent = `${d.title}: ${d.soonLabel || d.subtitle}`;
-      document.getElementById("primary-sub").textContent = "Zobacz wersje dla innych systemów";
-      return;
-    }
-    btn.href = d.file;
-    btn.setAttribute("download", "");
-    document.getElementById("primary-icon").innerHTML = ICONS[d.os] || ICONS.download;
-    document.getElementById("primary-label").textContent = `Pobierz dla ${d.title}`;
-    document.getElementById("primary-sub").textContent = `Wersja ${cfg.app.version} · ${fileName(d.file)}`;
-  }
+    // Documentation (falls back to another language's file when needed)
+    const docFile = (doc) => {
+      const f = doc.files || {};
+      if (f[lang]) return { file: f[lang], foreign: false };
+      if (f["*"]) return { file: f["*"], foreign: false };
+      const fb = f[cfg.docsFallbackLanguage] || Object.values(f)[0];
+      return { file: fb, foreign: true };
+    };
+    const docs = cfg.docs || [];
+    $("docs-block").hidden = !docs.length;
+    $("docs").innerHTML = docs
+      .map((doc) => {
+        const dt = get(L, "docs." + doc.id) || {};
+        const { file, foreign } = docFile(doc);
+        const langNote = foreign && ui("docLanguageNote") ? ` <span class="doc-lang">(${esc(ui("docLanguageNote"))})</span>` : "";
+        return `<div class="doc">
+          <div class="doc-icon">${ICONS.doc}</div>
+          <div class="doc-body"><h4>${esc(dt.title || fileName(file))}${langNote}</h4><p>${esc(dt.text)}</p>
+            <div class="doc-actions">
+              <a class="dl" href="${esc(file)}" download>${ICONS.download}${esc(ui("download"))}</a>
+            </div></div></div>`;
+      })
+      .join("");
 
-  document.getElementById("primary-icon").innerHTML = ICONS.download;
-  renderCards(null);
-  detect().then((id) => {
-    if (!id) return;
-    // Gdy wykryta wersja nie jest jeszcze dostępna, poleć zamiennik (np. Portable)
-    const det = cfg.downloads.find((x) => x.id === id);
-    if (det && !det.file && det.fallback) id = det.fallback;
-    renderCards(id);
-    setPrimary(id);
-  });
-
-  // ---- Funkcje ----
-  document.getElementById("features").innerHTML = (cfg.features || [])
-    .map((f) => `<div class="feature"><div class="f-icon">${esc(f.icon)}</div><h4>${esc(f.title)}</h4><p>${esc(f.text)}</p></div>`)
-    .join("");
-
-  // ---- Przykładowe komendy ----
-  const cmds = cfg.commands || [];
-  if (!cmds.length) {
-    document.getElementById("komendy").remove();
-    document.querySelector('nav a[href="#komendy"]').remove();
-  } else {
-    document.getElementById("commands-intro").textContent = cfg.commandsIntro || "";
-    const wake = cfg.wakeWord ? `<span class="wake">${esc(cfg.wakeWord)},</span> ` : "";
-    document.getElementById("commands").innerHTML = cmds
+    // Example commands
+    const cmds = L.commands || [];
+    $("commands").hidden = !cmds.length;
+    document.querySelector('nav a[href="#commands"]').hidden = !cmds.length;
+    $("commands-intro").textContent = t("commandsIntro");
+    const wake = L.wakeWord ? `<span class="wake">${esc(L.wakeWord)},</span> ` : "";
+    const [qo, qc] = { pl: ["„", "”"], de: ["„", "“"], fr: ["« ", " »"] }[lang] || ["“", "”"];
+    $("command-list").innerHTML = cmds
       .map(
         (g) => `<div class="cmd-group"><h4>${esc(g.group)}</h4>
-          <ul>${(g.items || []).map((c) => `<li>„${wake}${esc(c)}”</li>`).join("")}</ul>
+          <ul>${(g.items || []).map((c) => `<li>${qo}${wake}${esc(c)}${qc}</li>`).join("")}</ul>
           ${g.note ? `<p class="note">${esc(g.note)}</p>` : ""}</div>`
       )
       .join("");
-  }
+    const cdoc = docs.find((x) => x.id === cfg.commandsDoc);
+    if (cdoc) {
+      const { file } = docFile(cdoc);
+      $("commands-more").innerHTML = fill(esc(ui("commandsMore")), {
+        link: `<a href="${esc(file)}" download>${esc(ui("commandsMoreLink", { file: fileName(file) }))}</a>`,
+      });
+    }
+    $("commands-more").hidden = !cdoc;
 
-  // ---- Dokumentacja ----
-  const docs = cfg.docs || [];
-  if (!docs.length) document.getElementById("docs-block").remove();
-  else
-    document.getElementById("docs").innerHTML = docs
-      .map(
-        (d) => `<div class="doc">
-          <div class="doc-icon">${ICONS.doc}</div>
-          <div class="doc-body"><h4>${esc(d.title)}</h4><p>${esc(d.text)}</p>
-            <div class="doc-actions">
-              <a class="dl" href="${esc(d.file)}" download>${ICONS.download}Pobierz</a>
-            </div></div></div>`
-      )
+    // Requirements
+    $("requirement-list").innerHTML = (L.requirements || [])
+      .map((r) => `<li><strong>${esc(r.os)}</strong><span>${esc(r.text)}</span></li>`)
       .join("");
 
-  const more = document.getElementById("commands-more");
-  if (more && cfg.commandsDocFile)
-    more.innerHTML = `Pełna lista ponad 40 komend: <a href="${esc(cfg.commandsDocFile)}" download>pobierz ${esc(fileName(cfg.commandsDocFile))}</a>`;
-  else if (more) more.remove();
-
-  // ---- Wymagania ----
-  document.getElementById("requirements").innerHTML = (cfg.requirements || [])
-    .map((r) => `<li><strong>${esc(r.os)}</strong><span>${esc(r.text)}</span></li>`)
-    .join("");
-
-  // ---- Lista zmian ----
-  const log = cfg.changelog || [];
-  if (!log.length) {
-    document.getElementById("zmiany").remove();
-    document.getElementById("nav-changelog").remove();
-  } else {
-    // `kod` → <code>kod</code> (po escapowaniu)
-    const rich = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
+    // Changelog (groups from changelogOpen onwards are folded under "Older versions")
+    const log = L.changelog || [];
+    $("changelog").hidden = !log.length;
+    $("nav-changelog").hidden = !log.length;
     const group = (g) => `<div class="release"><h4>${esc(g.group)}</h4><ul>${(g.versions || [])
       .map((x) => `<li><span class="ver">${esc(x.v)}</span><span>${rich(x.text)}</span></li>`)
       .join("")}</ul></div>`;
-    const open = cfg.changelogOpen ?? log.length;
-    const intro = cfg.changelogIntro ? `<p class="section-lead">${esc(cfg.changelogIntro)}</p>` : "";
+    const open = L.changelogOpen ?? log.length;
     const older = log.slice(open);
-    document.getElementById("changelog").innerHTML =
-      intro +
+    $("changelog-list").innerHTML =
+      (L.changelogIntro ? `<p class="section-lead">${esc(L.changelogIntro)}</p>` : "") +
       log.slice(0, open).map(group).join("") +
       (older.length
-        ? `<details class="older"><summary>Starsze wersje (${older.map((g) => esc(g.group)).join(", ")})</summary>${older.map(group).join("")}</details>`
+        ? `<details class="older"><summary>${esc(ui("olderVersions", { list: older.map((g) => g.group).join(", ") }))}</summary>${older.map(group).join("")}</details>`
         : "");
   }
+
+  // While the recommended version has no file yet, recommend its fallback (e.g. Portable)
+  function recommendedId() {
+    const d = cfg.downloads.find((x) => x.id === detected);
+    if (d && !d.file && d.fallback) return d.fallback;
+    return detected;
+  }
+
+  // ---- Events ----
+  $("lang-switch").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-lang]");
+    if (!b || b.dataset.lang === lang) return;
+    lang = b.dataset.lang;
+    try { localStorage.setItem("lang", lang); } catch (_) { /* storage unavailable */ }
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    render();
+  });
+
+  render();
+  detect().then((id) => {
+    detected = id;
+    if (id) render();
+  });
 })();

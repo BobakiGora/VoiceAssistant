@@ -228,3 +228,19 @@ nav a:hover { color: var(--text); text-decoration: none; }
 .card .dl.dl-extra.disabled { opacity: 0.5; cursor: not-allowed; color: var(--muted); }
 .card .dl.dl-extra.disabled:hover { background: transparent; color: var(--muted); }
 .card .extra-note { margin: 0; font-size: 0.82rem; flex: 0; }
+
+/* Language switcher */
+[hidden] { display: none !important; }
+.topbar-inner nav { margin-left: auto; }
+.lang-switch { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; flex: none; }
+.lang-switch button {
+  font: inherit; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em;
+  min-width: 36px; min-height: 30px; padding: 0 8px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--muted); cursor: pointer;
+}
+.lang-switch button:hover { color: var(--text); background: var(--card-hover); }
+.lang-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.doc-lang { font-family: var(--font); font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 900px) { nav { display: none; } }
+.card .dl.dl-extra svg { flex: none; }
