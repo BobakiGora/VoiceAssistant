@@ -20,9 +20,9 @@ The latest version is under [Releases](../../releases/latest):
 
 | System | File |
 |---|---|
-| Windows x64 / ARM64 | `AsystentGlosowy-win-x64.exe` (installer, includes NVIDIA libraries) |
-| Windows (no installation) | `AsystentGlosowy.zip` |
-| Linux x86_64 | `AsystentGlosowy-x86_64.AppImage` |
+| Windows x64 / ARM64 | `VoiceAssistant-win-x64.exe` (installer, includes NVIDIA libraries) |
+| Windows (no installation) | `VoiceAssistant.zip` |
+| Linux x86_64 | `VoiceAssistant-x86_64.AppImage` |
 | macOS | coming soon |
 
 On Windows ARM64 the x64 installer runs through the emulation built into Windows 11.

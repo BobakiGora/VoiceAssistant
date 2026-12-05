@@ -37,21 +37,21 @@ window.SITE_CONFIG = {
     {
       id: "win-x64",
       os: "windows",
-      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/AsystentGlosowy-win-x64.exe",
+      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/VoiceAssistant-win-x64.exe",
       size: "1.0 GB",
       sha256: "78cd60a3538d578d42e9d75f857e95339d20b9d24dc1342882c105f4fb185ea8",
     },
     {
       id: "win-arm64",
       os: "windows",
-      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/AsystentGlosowy-win-x64.exe", // same file as Windows x64
+      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/VoiceAssistant-win-x64.exe", // same file as Windows x64
       size: "1.0 GB",
       sha256: "78cd60a3538d578d42e9d75f857e95339d20b9d24dc1342882c105f4fb185ea8",
     },
     {
       id: "win-portable",
       os: "windows",
-      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/AsystentGlosowy.zip",
+      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/VoiceAssistant.zip",
       size: "137 MB",
       sha256: "c9887ef07bf829f8e10132347a6c899838f030e3942e2e9c1297bbb9f98fd14e",
       extras: [
@@ -74,7 +74,7 @@ window.SITE_CONFIG = {
     {
       id: "linux",
       os: "linux",
-      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/AsystentGlosowy-x86_64.AppImage",
+      file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/VoiceAssistant-x86_64.AppImage",
       size: "149 MB",
       sha256: "0565388deaf784919716cb5554e338820459cb665db1b47fe8f8bc9a98228953",
     },
