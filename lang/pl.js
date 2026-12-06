@@ -123,7 +123,7 @@ window.SITE_LANG.pl = {
   ],
 
   changelogIntro:
-    "Tylko najważniejsze zmiany. Numeracja zaczyna się od wersji 2.2 (pierwsza z możliwością ustawień), a każda zmiana programu podnosi wersję o 0,1.",
+    "Wszystkie zmiany od pierwszej wersji, każda zmiana programu podnosi wersję o 0,1.",
   changelogOpen: 1,
   changelog: [
     {
