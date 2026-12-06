@@ -106,8 +106,13 @@
     $("fact-author").textContent = cfg.author || "";
     $("fact-author").closest(".fact").hidden = !cfg.author;
     $("fact-version").textContent = cfg.version;
-    $("fact-repo").hidden = !cfg.repoUrl;
-    if (cfg.repoUrl) $("repo-link").href = cfg.repoUrl;
+    for (const [key, ids] of [["repoUrl", ["fact-repo", "footer-repo"]], ["issuesUrl", ["fact-issues", "footer-issues"]]]) {
+      ids.forEach((id) => ($(id).hidden = !cfg[key]));
+      if (cfg[key]) {
+        $(key === "repoUrl" ? "repo-link" : "issues-link").href = cfg[key];
+        $(ids[1]).href = cfg[key];
+      }
+    }
     $("year").textContent = new Date().getFullYear();
     $("footer-author").textContent = cfg.author || "";
     $("footer-contact").innerHTML = cfg.contactEmail

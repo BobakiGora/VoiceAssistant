@@ -18,7 +18,8 @@ window.SITE_CONFIG = {
   version: "4.4",
   releaseDate: "",        // e.g. "2026-12-04" — empty = date not shown
   author: "BobakiGora",
-  repoUrl: "",            // e.g. "https://github.com/BobakiGora/VoiceAssistant" — empty = hidden
+  repoUrl: "https://github.com/BobakiGora/VoiceAssistant",          // empty = hidden
+  issuesUrl: "https://github.com/BobakiGora/VoiceAssistant/issues",  // bug reports and ideas; empty = hidden
   contactEmail: "",       // e.g. "contact@example.com" — empty = hidden
 
   // Languages offered in the switcher. The first one is the fallback
@@ -39,28 +40,28 @@ window.SITE_CONFIG = {
       os: "windows",
       file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/VoiceAssistant-win-x64.exe",
       size: "1.0 GB",
-      sha256: "78cd60a3538d578d42e9d75f857e95339d20b9d24dc1342882c105f4fb185ea8",
+      sha256: "a957cf0789aff191c33d45d9db81e255cd08c2c7934cf13b33e14fc9c70549e7",
     },
     {
       id: "win-arm64",
       os: "windows",
       file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/VoiceAssistant-win-x64.exe", // same file as Windows x64
       size: "1.0 GB",
-      sha256: "78cd60a3538d578d42e9d75f857e95339d20b9d24dc1342882c105f4fb185ea8",
+      sha256: "a957cf0789aff191c33d45d9db81e255cd08c2c7934cf13b33e14fc9c70549e7",
     },
     {
       id: "win-portable",
       os: "windows",
       file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/VoiceAssistant.zip",
       size: "137 MB",
-      sha256: "c9887ef07bf829f8e10132347a6c899838f030e3942e2e9c1297bbb9f98fd14e",
+      sha256: "eb13bbabfaaa0454d6ed449921b9414c17cf648c2ac8cedc1f099214edfbf3f6",
       extras: [
         {
           id: "nvidia",
           file: "https://github.com/BobakiGora/VoiceAssistant/releases/latest/download/nvidia.7z",
           size: "881 MB",
           sha256: "f62ad2c6fb45bbb2a78f094d719e07ace60984907c4fb1d92ef5f39da0e6ec36",
-          enabled: true, // set to true once nvidia.7z is in the release
+          enabled: true, // false = button shown but disabled (file not uploaded yet)
         },
       ],
     },

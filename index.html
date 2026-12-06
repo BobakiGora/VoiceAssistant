@@ -83,6 +83,7 @@
           <div class="fact"><dt data-t="ui.license"></dt><dd data-t="ui.licenseValue"></dd></div>
           <div class="fact"><dt data-t="ui.currentVersion"></dt><dd id="fact-version"></dd></div>
           <div class="fact" id="fact-repo"><dt data-t="ui.source"></dt><dd><a id="repo-link" target="_blank" rel="noopener" data-t="ui.repository"></a></dd></div>
+          <div class="fact" id="fact-issues"><dt data-t="ui.issuesLabel"></dt><dd><a id="issues-link" target="_blank" rel="noopener" data-t="ui.issues"></a></dd></div>
         </dl>
         <div id="docs-block">
           <h3 class="sub-h" data-t="ui.docsTitle"></h3>
@@ -121,7 +122,11 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>© <span id="year"></span> <span id="footer-author"></span></span>
-      <span id="footer-contact"></span>
+      <span class="footer-links">
+        <a id="footer-repo" target="_blank" rel="noopener">GitHub</a>
+        <a id="footer-issues" target="_blank" rel="noopener" data-t="ui.reportBug"></a>
+        <span id="footer-contact"></span>
+      </span>
     </div>
   </footer>
 
