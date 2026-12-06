@@ -126,7 +126,7 @@ window.SITE_LANG.de = {
   ],
 
   changelogIntro:
-    "Nur die wichtigsten Änderungen. Die Nummerierung beginnt bei Version 2.2 (der ersten mit Einstellungen), und jede Programmänderung erhöht die Version um 0,1.",
+    "Alle Änderungen seit der ersten Version; jede Programmänderung erhöht die Version um 0,1.",
   changelogOpen: 1,
   changelog: [
     {

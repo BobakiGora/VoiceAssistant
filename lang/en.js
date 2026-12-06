@@ -123,7 +123,7 @@ window.SITE_LANG.en = {
   ],
 
   changelogIntro:
-    "Only the most important changes. Numbering starts at version 2.2 (the first with settings), and every change to the program raises the version by 0.1.",
+    "All changes since the first version; every change to the program raises the version by 0.1.",
   changelogOpen: 1,
   changelog: [
     {

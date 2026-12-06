@@ -126,7 +126,7 @@ window.SITE_LANG.fr = {
   ],
 
   changelogIntro:
-    "Uniquement les changements les plus importants. La numérotation commence à la version 2.2 (la première avec des réglages), et chaque modification du programme augmente la version de 0,1.",
+    "Toutes les modifications depuis la première version ; chaque modification du programme augmente la version de 0,1.",
   changelogOpen: 1,
   changelog: [
     {
